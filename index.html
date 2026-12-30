@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cricket score sheet PDF for 5, 6, 8, 10, 12, 15 and 20 overs (free, A4)</title>
+<meta name="description" content="Free cricket score sheets to print for short matches: 5, 6, 8, 10, 12, 15 or 20 overs. A4 PDF, one page per innings, with a filled-in example and how to mark every ball.">
+<link rel="canonical" href="https://k17114sn-design.github.io/cricket-score-sheets/">
+<meta property="og:title" content="Free cricket score sheets for short matches">
+<meta property="og:description" content="Pick 5 to 20 overs and print an A4 PDF, one page per innings.">
+<meta property="og:image" content="https://k17114sn-design.github.io/cricket-score-sheets/img/example-6-overs.webp">
+<meta property="og:url" content="https://k17114sn-design.github.io/cricket-score-sheets/">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/Khand-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Khand; font-weight: 600; font-display: swap; src: url(fonts/Khand-SemiBold.woff2) format("woff2"); }
+  @font-face { font-family: Hind; font-weight: 400; font-display: swap; src: url(fonts/Hind-Regular.woff2) format("woff2"); }
+  @font-face { font-family: Hind; font-weight: 600; font-display: swap; src: url(fonts/Hind-SemiBold.woff2) format("woff2"); }
+  @font-face { font-family: Kalam; font-weight: 400; font-display: swap; src: url(fonts/Kalam-Regular.woff2) format("woff2"); }
+
+  :root {
+    --board: #16452f;
+    --rail: #0c2b1d;
+    --plate: #f6f8f2;
+    --ledger: #e3efe2;
+    --ink: #14281e;
+    --quiet: #45604f;
+    --line: #a9c6b1;
+    --pencil: #333b4a;
+    --red-pencil: #b3262e;
+    --gap: clamp(8px, 1.6vw, 20px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--ledger); color: var(--ink); font: 400 1.0625rem/1.6 Hind, system-ui, sans-serif; }
+  h1, h2, h3 { font-family: Khand, "Arial Narrow", sans-serif; font-weight: 600; line-height: 1.05; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4.4vw, 2.9rem); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  main a:not(.get) { color: var(--board); }
+  a:focus-visible { outline: 3px solid #ffb703; outline-offset: 3px; }
+
+  /* The scoreboard: number plates hung on a rail. Each plate is a PDF. */
+  .board { background: var(--board); color: #fff; padding: clamp(36px, 7vw, 72px) 0 clamp(40px, 7vw, 76px); }
+  .board h1 { font-size: clamp(2.6rem, 7.4vw, 4.9rem); max-width: 21ch; }
+  .board p { max-width: 54ch; margin-top: 14px; font-size: 1.125rem; }
+  .plates { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 34px var(--gap); }
+  .plates li { position: relative; }
+  .plates li::before { content: ""; position: absolute; top: -15px; left: calc(var(--gap) / -2); right: calc(var(--gap) / -2); height: 9px; background: var(--rail); }
+  .plate { position: relative; display: block; background: var(--plate); color: var(--ink); text-decoration: none; text-align: center; padding: 26px 4px 12px; transform-origin: 50% -11px; }
+  /* the two wires from the rail through the holes in the plate */
+  .plate::before, .plate::after { content: ""; position: absolute; top: -13px; width: 3px; height: 26px; background: #9fb5a5; border-radius: 2px; }
+  .plate::before { left: 22%; }
+  .plate::after { right: 22%; }
+  .plate b { display: block; font: 600 clamp(4rem, 8.6vw, 6.6rem)/.86 Khand, "Arial Narrow", sans-serif; }
+  .plate span { font-weight: 600; }
+  @media (prefers-reduced-motion: no-preference) {
+    .plate:hover, .plate:focus-visible { animation: swing .7s ease-out; }
+    @keyframes swing { 20% { transform: rotate(-3.2deg); } 45% { transform: rotate(2.2deg); } 70% { transform: rotate(-1.1deg); } }
+  }
+  .board .hint { margin-top: 26px; font-size: 1rem; color: #d3e5d8; }
+
+  section { padding: clamp(44px, 7vw, 84px) 0; }
+
+  .example { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .example img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .example p { margin-top: 12px; }
+  .marks { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  .marks th, .marks td { border-top: 1px solid var(--line); padding: 10px 0; text-align: left; vertical-align: top; font-weight: 400; }
+  .marks tr:last-child > * { border-bottom: 1px solid var(--line); }
+  .marks th { width: 6.4rem; font: 400 1.55rem/1.1 Kalam, cursive; color: var(--pencil); white-space: nowrap; }
+  .marks .w { color: var(--red-pencil); }
+  .marks .dot { font-size: 2.6rem; line-height: .7; }
+  .marks strong { font-weight: 600; }
+
+  .how { background: #fff; }
+  .steps { padding: 0; margin: 28px 0 0; list-style: none; counter-reset: step; display: grid; gap: 26px; max-width: 760px; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3.2rem 1fr; }
+  .steps li::before { content: counter(step); grid-row: span 2; font: 600 2.6rem/.95 Khand, sans-serif; color: var(--board); }
+  .steps h3 { font-size: 1.5rem; }
+  .steps p { grid-column: 2; margin-top: 4px; }
+
+  .phone { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .phone p { margin-top: 16px; max-width: 52ch; }
+  .phone img { display: block; width: min(270px, 74%); height: auto; margin: 0 auto; border: 6px solid var(--ink); border-radius: 26px; }
+  .get { display: inline-block; margin-top: 24px; padding: 13px 22px; background: var(--board); color: #fff; font-weight: 600; text-decoration: none; border-radius: 4px; }
+  .get:hover { background: var(--rail); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--quiet); font-size: .97rem; }
+  footer p + p { margin-top: 6px; }
+  footer a { color: inherit; }
+
+  @media (max-width: 760px) {
+    .plates { grid-template-columns: repeat(4, 1fr); }
+    .example, .phone { grid-template-columns: 1fr; }
+    .plate { padding-top: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="board">
+  <div class="wrap">
+    <h1>Print a cricket score sheet for your match</h1>
+    <p>Pick your overs. Each sheet is a free A4 PDF with two pages, one for each innings, and room for 11 players a side.</p>
+    <ul class="plates">
+      <li><a class="plate" href="pdf/cricket-score-sheet-5-overs.pdf"><b>5</b> <span>overs</span></a></li>
+      <li><a class="plate" href="pdf/cricket-score-sheet-6-overs.pdf"><b>6</b> <span>overs</span></a></li>
+      <li><a class="plate" href="pdf/cricket-score-sheet-8-overs.pdf"><b>8</b> <span>overs</span></a></li>
+      <li><a class="plate" href="pdf/cricket-score-sheet-10-overs.pdf"><b>10</b> <span>overs</span></a></li>
+      <li><a class="plate" href="pdf/cricket-score-sheet-12-overs.pdf"><b>12</b> <span>overs</span></a></li>
+      <li><a class="plate" href="pdf/cricket-score-sheet-15-overs.pdf"><b>15</b> <span>overs</span></a></li>
+      <li><a class="plate" href="pdf/cricket-score-sheet-20-overs.pdf"><b>20</b> <span>overs</span></a></li>
+    </ul>
+    <p class="hint">Playing 7 overs? Take the 8 and leave the last row empty. No printer? Send the PDF to a print shop from your phone.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap example">
+      <div><a href="img/example-6-overs.webp"><img src="img/example-6-overs.webp" width="1191" height="1685" alt="A 6 over score sheet filled in by hand. Station Road XI made 56 for 4: each batter's runs ball by ball, the extras, six overs with a running total, bowling figures and the fall of wickets."></a>
+        <p><a href="img/example-6-overs.webp">See the example full size</a></p></div>
+      <div>
+        <h2>One innings, filled in</h2>
+        <p>Apart from wides, every ball goes in twice: once in the over, once next to the batter who faced it. That way the two halves of the sheet check each other.</p>
+        <table class="marks">
+          <tr><th scope="row" class="dot">&bull;</th><td><strong>No run</strong></td></tr>
+          <tr><th scope="row">1 2 4 6</th><td><strong>Runs</strong> off the bat</td></tr>
+          <tr><th scope="row" class="w">W</th><td><strong>Wicket</strong></td></tr>
+          <tr><th scope="row">wd</th><td><strong>Wide.</strong> One run to extras, and the ball is bowled again. If they also ran 2, write wd+2: three runs, all wides.</td></tr>
+          <tr><th scope="row">nb</th><td><strong>No-ball.</strong> One run to extras, and the ball is bowled again. Runs off the bat still go to the batter: nb+4 is one extra and a four.</td></tr>
+          <tr><th scope="row">b</th><td><strong>Bye.</strong> They ran, but the ball touched neither bat nor body. Two byes are b2.</td></tr>
+          <tr><th scope="row">lb</th><td><strong>Leg bye.</strong> They ran after it came off the body, not the bat.</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How to keep the score on paper</h2>
+      <ol class="steps">
+        <li><h3>Before the first ball</h3><p>Fill in the teams, the toss and the batting order. Settle your own rules now, such as whether leg byes count, so nobody argues later.</p></li>
+        <li><h3>After every ball</h3><p>Mark the over first, then the batter. A wide goes only in the over. A bye or leg bye is a dot for the batter, because the runs are extras.</p></li>
+        <li><h3>When the over ends</h3><p>Add up the over, then write the new total and the wickets so far. If both teams are keeping score, compare totals here while a mistake is still easy to find.</p></li>
+        <li><h3>When a wicket falls</h3><p>Write how the batter got out, the bowler, and the score at that moment. For a run out, leave the bowler empty: it does not count as the bowler's wicket.</p></li>
+        <li><h3>When the innings ends</h3><p>Add the batters' runs and the extras. They must equal the total. The bowlers' runs are the total without byes and leg byes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap phone">
+      <div>
+        <h2>Rather not do the adding?</h2>
+        <p>Gully Score is our free scoring app for Android. Tap each ball, and the totals, bowling figures and full scorecard fill themselves in. If you tap the wrong run, undo it.</p>
+        <p>It works offline at the ground, with no ads and no login, in English, Hindi, Urdu, Bangla, Nepali and Sinhala.</p>
+        <a class="get" href="https://play.google.com/store/apps/details?id=com.sho.gullyscore&amp;referrer=utm_source%3Dscoresheet%26utm_medium%3Dweb%26utm_campaign%3Dhome">Get Gully Score on Google Play</a>
+      </div>
+      <img src="img/app.webp" width="540" height="1080" loading="lazy" alt="Gully Score during a match: the score, two batters, this over, and buttons for runs, extras, wicket and undo.">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>The score sheets are free to print, copy and share.</p>
+    <p>Made by Sho Studio, the developer of Gully Score. This site has no ads and sets no cookies.</p>
+  </div>
+</footer>
+</body>
+</html>

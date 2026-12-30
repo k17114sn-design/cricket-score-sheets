@@ -1,0 +1,86 @@
+/* The printed sheet. A4 portrait, one innings per page. Sizes are in mm because this page is only for paper. */
+@font-face { font-family: Khand; font-weight: 600; src: url(fonts/Khand-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Khand; font-weight: 500; src: url(fonts/Khand-Medium.woff2) format("woff2"); }
+@font-face { font-family: Hind; font-weight: 400; src: url(fonts/Hind-Regular.woff2) format("woff2"); }
+@font-face { font-family: Kalam; font-weight: 400; src: url(fonts/Kalam-Regular.woff2) format("woff2"); }
+
+@page { size: A4 portrait; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; }
+
+:root {
+  --ink: #12402b;
+  --rule: #5d8f75;
+  --shade: #e6f0e8;
+  --pencil: #333b4a;
+  --red-pencil: #b3262e;
+}
+
+body { background: #fff; color: var(--ink); font: 400 2.7mm/1.25 Hind, sans-serif; }
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  padding: 10mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+  break-after: page;
+  overflow: hidden;
+}
+.page:last-of-type { break-after: auto; }
+
+/* Heading and match details */
+.head { height: 20mm; display: flex; flex-direction: column; justify-content: space-between; }
+.title { display: flex; justify-content: space-between; align-items: baseline; font: 600 6.4mm/1 Khand, sans-serif; }
+.fields { display: flex; gap: 4mm; height: 5mm; align-items: flex-end; }
+.field { display: flex; gap: 1.4mm; align-items: flex-end; flex: 1; white-space: nowrap; }
+.field i { flex: 1; border-bottom: .25mm solid var(--rule); height: 4.6mm; font-style: normal; }
+.field.narrow { flex: .62; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border: .22mm solid var(--rule); padding: 0 .8mm; height: var(--row); overflow: hidden; white-space: nowrap; }
+th { font: 500 3.1mm/1 Khand, sans-serif; background: var(--shade); text-align: center; height: 5mm; }
+th.left { text-align: left; }
+td.num { text-align: center; }
+td.printed { font: 500 3.6mm/1 Khand, sans-serif; text-align: center; }
+td.extra { background-image: radial-gradient(circle, var(--rule) .16mm, transparent .19mm); background-size: 2mm 2mm; }
+.runs { border-left-width: .5mm; }
+
+.strip { display: flex; border: .5mm solid var(--ink); height: calc(var(--row) + 1.4mm); }
+.strip div { flex: 1; display: flex; align-items: center; gap: 1.4mm; padding: 0 1.6mm; border-left: .22mm solid var(--rule); font: 500 3.5mm/1 Khand, sans-serif; }
+.strip div:first-child { border-left: 0; }
+.strip .sum { flex: 1.15; background: var(--shade); }
+.strip .total { flex: 1.9; background: var(--shade); font: 600 4.4mm/1 Khand, sans-serif; border-left: .5mm solid var(--ink); }
+.strip .total .hand { font-size: 5.4mm; }
+.strip .overs { flex: 1; border-left: .22mm solid var(--rule); }
+.strip .overs .hand { font-size: calc(var(--row) * .56); }
+
+.key { font-size: 2.6mm; margin-bottom: .8mm; }
+.key b { font: 600 3.1mm/1 Khand, sans-serif; margin-left: 1.6mm; }
+
+.foot-tables { display: flex; gap: 3mm; }
+.foot-tables > :first-child { width: 105mm; }
+.foot-tables > :last-child { width: 82mm; }
+.wickets { display: flex; }
+.wickets table + table { margin-left: -.22mm; }
+.result { display: flex; flex-direction: column; justify-content: space-around; height: calc(var(--row) * 2); }
+
+.foot { margin-top: auto; height: 20mm; display: flex; align-items: center; gap: 3mm; }
+/* large enough to scan from a photocopy */
+.foot img { width: 20mm; height: 20mm; margin-left: -1mm; }
+.foot p { font-size: 2.9mm; }
+.foot strong { display: block; font: 600 4mm/1.1 Khand, sans-serif; }
+.foot .share { margin-left: auto; text-align: right; }
+
+/* Example entries, written by hand */
+.hand { font: 400 calc(var(--row) * .56)/1 Kalam, cursive; color: var(--pencil); display: inline-block; padding-top: .6mm; }
+.hand.out { color: var(--red-pencil); }
+.field .hand { font-size: 4.2mm; padding: 0 0 0 1mm; }
+.marks .hand { margin-right: 1.5mm; }
+
+@media screen {
+  body { background: #cfdcd1; }
+  .page { background: #fff; margin: 0 auto 8mm; }
+}
